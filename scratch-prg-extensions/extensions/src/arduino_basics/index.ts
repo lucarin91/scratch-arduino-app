@@ -91,10 +91,18 @@ export default class ArduinoBasics extends extension(details, "ui", "customArgum
   }
 
   @scratch.command`Clear matrix`
-  clearMatrix(matrix: number[][]) {
+  clearMatrix() {
     var matrixString = PATTERNS.empty.flat().join("");
     if (this.socket) {
       this.socket.emit("matrix_draw", { frame: matrixString });
+    }
+  }
+
+  @scratch.command`Digital Write`
+  digitalWrite(pin: number, value: number) {
+    console.log("digitalWrite here");
+    if (this.socket) {
+      this.socket.emit("digital_write", { pin: pin, value: value });
     }
   }
 }
